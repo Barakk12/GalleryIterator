@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="com.example.galleryiterator.HelloController" prefWidth="780.0" style="-fx-background-color: linear-gradient(to bottom right, #1f1a16, #120e0b); -fx-border-color: #524339; -fx-border-width: 1px; -fx-border-radius: 12px; -fx-background-radius: 12px;">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <HBox spacing="12.0" alignment="CENTER" style="-fx-background-color: #2e251f; -fx-padding: 10px; -fx-background-radius: 8px;">
+        <Button text="Открыть папку" onAction="#handleSelectFolder" style="-fx-background-color: #ff5500; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" />
+        <Button fx:id="btnAuto" text="Автопросмотр" onAction="#handleToggleAuto" style="-fx-background-color: #241e1a; -fx-text-fill: #ff9900; -fx-border-color: #ff9900; -fx-border-radius: 4px; -fx-font-weight: bold; -fx-cursor: hand;" />
+        <Label text="Фильтр:" style="-fx-text-fill: #ccbba1; -fx-font-weight: bold;" />
+        <ComboBox fx:id="filterCombo" prefWidth="90.0" style="-fx-background-color: #241e1a; -fx-text-fill: white;" />
+        <Label text="Переход:" style="-fx-text-fill: #ccbba1; -fx-font-weight: bold;" />
+        <ComboBox fx:id="animationCombo" prefWidth="120.0" style="-fx-background-color: #241e1a; -fx-text-fill: white;" />
+    </HBox>
+
+    <VBox alignment="CENTER" prefWidth="740.0" style="-fx-background-color: #1a1512; -fx-border-color: #524339; -fx-border-width: 2px; -fx-background-radius: 6px; -fx-border-radius: 6px;">
+        <ImageView fx:id="imageView" fitWidth="720.0" fitHeight="320.0" pickOnBounds="true" preserveRatio="true" />
+    </VBox>
+
+    <Label fx:id="counterLabel" text="0 из 0" style="-fx-text-fill: #ff9900; -fx-font-weight: bold; -fx-font-size: 15px;" />
+
+    <HBox spacing="10.0" alignment="CENTER">
+        <Button fx:id="btnFirst" text="&lt;&lt;" onAction="#handleFirst" prefWidth="60.0" style="-fx-background-color: #ff9900; -fx-text-fill: #120e0b; -fx-font-weight: bold; -fx-cursor: hand;" />
+        <Button fx:id="btnPrev" text="&lt;" onAction="#handlePrev" prefWidth="60.0" style="-fx-background-color: #ff9900; -fx-text-fill: #120e0b; -fx-font-weight: bold; -fx-cursor: hand;" />
+        <Button fx:id="btnNext" text="&gt;" onAction="#handleNext" prefWidth="60.0" style="-fx-background-color: #ff9900; -fx-text-fill: #120e0b; -fx-font-weight: bold; -fx-cursor: hand;" />
+        <Button fx:id="btnLast" text="&gt;&gt;" onAction="#handleLast" prefWidth="60.0" style="-fx-background-color: #ff9900; -fx-text-fill: #120e0b; -fx-font-weight: bold; -fx-cursor: hand;" />
+    </HBox>
+
+    <VBox alignment="CENTER" prefWidth="740.0" style="-fx-background-color: #241e1a; -fx-padding: 12px; -fx-background-radius: 6px; -fx-border-color: #2e251f; -fx-border-radius: 6px;">
+        <Label fx:id="infoLabel" text="Папка не выбрана" textAlignment="CENTER" wrapText="true" style="-fx-text-fill: #ccbba1; -fx-font-size: 13px;" />
+    </VBox>
+</VBox>
